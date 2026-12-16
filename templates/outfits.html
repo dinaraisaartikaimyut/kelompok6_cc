@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body_class %}art-page-body saved-page-body{% endblock %}
+{% block body %}
+<section class="saved-page">
+  <h1><span>Outfit</span><strong>tersimpan</strong></h1>
+  {% if not outfits %}
+  <div class="saved-empty-layout">
+    <p class="saved-empty">Belum ada outfit.<br>Buat dari halaman<br><a href="{{ url_for('recommend') }}">Rekomendasi.</a></p>
+    <div class="closet-illustration" aria-hidden="true">
+      <div class="closet-wardrobe"><span></span><span></span></div>
+    </div>
+  </div>
+  {% endif %}
+  {% for o, items in outfits %}
+  <section class="outfit"><h2>{{ o.name }} <small>{{ o.weather }}, {{ o.occasion }}</small></h2>
+  <div class="strip">{% for i in items %}<figure><img src="{{ url_for('img', key=i.image_key) }}" alt=""><figcaption>{{ i.name }}</figcaption></figure>{% endfor %}</div>
+  <div class="acts"><form method="post" action="{{ url_for('wear', oid=o.id) }}"><button>Pakai hari ini</button></form>
+  <form method="post" action="{{ url_for('delete_outfit', oid=o.id) }}"><button class="link">Hapus</button></form></div></section>
+  {% endfor %}
+</section>
+{% endblock %}
